@@ -1,0 +1,318 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  background: #141418;
+  color: #f4f4f5;
+  font-size: 14px;
+}
+
+button {
+  font: inherit;
+}
+
+/* ---------- 헤더 ---------- */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 16px;
+  background: #141418;
+  border-bottom: 1px solid #27272a;
+}
+
+.header h1 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#filter,
+.search,
+.input {
+  padding: 6px 8px;
+  border: 1px solid #3f3f46;
+  border-radius: 6px;
+  background: #1f1f24;
+  color: #f4f4f5;
+  font: inherit;
+}
+
+.search {
+  flex: 1;
+  min-width: 0;
+}
+
+.count {
+  flex-shrink: 0;
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.tag-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.chip {
+  padding: 3px 10px;
+  border: 1px solid #3f3f46;
+  border-radius: 999px;
+  background: transparent;
+  color: #a1a1aa;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.chip--active {
+  border-color: #facc15;
+  background: rgba(250, 204, 21, 0.12);
+  color: #facc15;
+}
+
+/* ---------- 목록 ---------- */
+
+.list {
+  margin: 0;
+  padding: 12px;
+  list-style: none;
+}
+
+.item {
+  margin-bottom: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #1f1f24;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.item:hover {
+  background: #27272f;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.role {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.role--ai {
+  background: rgba(168, 85, 247, 0.2);
+  color: #d8b4fe;
+}
+
+.role--user {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+.date {
+  color: #71717a;
+}
+
+.actions {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.action {
+  padding: 2px 6px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #a1a1aa;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.action:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.action--danger:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+.room {
+  margin-bottom: 6px;
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.memo {
+  margin-bottom: 6px;
+  color: #facc15;
+  font-weight: 700;
+}
+
+.text {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.tag {
+  padding: 1px 8px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.12);
+  color: #fde68a;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* ---------- 메모·태그 편집 ---------- */
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+  cursor: default;
+}
+
+.edit-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.btn {
+  padding: 6px 12px;
+  border: 1px solid #3f3f46;
+  border-radius: 6px;
+  background: #27272a;
+  color: #f4f4f5;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #3f3f46;
+}
+
+.btn--primary {
+  border-color: #7c3aed;
+  background: #7c3aed;
+}
+
+.btn--primary:hover {
+  background: #6d28d9;
+}
+
+.empty {
+  padding: 40px 16px;
+  color: #71717a;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ---------- 카드 미리보기 ---------- */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.88);
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal-body {
+  width: 100%;
+  max-width: 420px;
+}
+
+#cardCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.theme-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.theme {
+  flex: 1;
+  padding: 8px 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.theme--active {
+  border-color: #fff;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.modal-actions .btn {
+  flex: 1;
+}
+
+/* ---------- 토스트 ---------- */
+
+.toast {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 20;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #3f3f46;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.4;
+}

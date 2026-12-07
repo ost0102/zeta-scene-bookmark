@@ -1,0 +1,31 @@
+/* 메시지 아래에 붙는 별 버튼 */
+.zbm-star {
+  display: inline-block;
+  margin: 4px 0 0;
+  padding: 2px 8px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.zbm-star:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.zbm-star--active {
+  color: #facc15;
+}
+
+/* 사이드 패널에서 이동했을 때 잠깐 강조 */
+.zbm-highlight {
+  outline: 2px solid #facc15;
+  outline-offset: 4px;
+  border-radius: 8px;
+  transition: outline-color 0.3s;
+}

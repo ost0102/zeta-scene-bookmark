@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "제타 명장면 북마크",
+  "version": "0.7.1",
+  "description": "제타 채팅에서 마음에 드는 장면을 ⭐로 저장하고, 사이드 패널에서 모아보고 바로 이동해요.",
+  "permissions": ["storage", "sidePanel"],
+  "host_permissions": ["https://zeta-ai.io/*", "https://*.zeta-ai.io/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "명장면 북마크 열기"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://frame.pingpong.ai/*"],
+      "all_frames": true,
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ]
+}

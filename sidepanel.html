@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>명장면 북마크</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>⭐ 명장면 북마크</h1>
+    <div class="toolbar">
+      <select id="filter">
+        <option value="current">현재 채팅방</option>
+        <option value="all">전체</option>
+      </select>
+      <input id="search" class="search" type="search" placeholder="대사·메모 검색" />
+      <span id="count" class="count"></span>
+    </div>
+    <div id="tagBar" class="tag-bar" hidden></div>
+  </header>
+
+  <main>
+    <ul id="list" class="list"></ul>
+    <p id="empty" class="empty" hidden></p>
+  </main>
+
+  <!-- 명장면 카드 미리보기 -->
+  <div id="cardModal" class="modal" hidden>
+    <div class="modal-body">
+      <canvas id="cardCanvas"></canvas>
+      <div id="themeRow" class="theme-row"></div>
+      <div class="modal-actions">
+        <button id="copyCard" class="btn">이미지 복사</button>
+        <button id="downloadCard" class="btn btn--primary">다운로드</button>
+        <button id="closeCard" class="btn">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="card.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
